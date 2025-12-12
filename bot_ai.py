@@ -24,8 +24,15 @@ logging.getLogger("telegram").setLevel(logging.WARNING)
 
 def load_start_message():
     """Загружаем приветственный текст из файла"""
-    with open("data/start_message.txt", "r", encoding="utf-8") as f:
-        return f.read()
+    try:
+        with open("data/start_message.txt", "r", encoding="utf-8") as f:
+            return f.read()
+    except FileNotFoundError:
+        logger.warning("Файл data/start_message.txt не найден, используется стандартное приветствие")
+        return "🐾 Привет! Я НейроКот — бот для умного общения в чатах."
+    except Exception as e:
+        logger.error(f"Ошибка при загрузке start_message.txt: {e}")
+        return "🐾 Привет! Я НейроКот."
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
